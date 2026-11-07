@@ -6,6 +6,7 @@ import Nickname from "./Nickname";
 import Match from "./Match";
 import GBoard, { GameState } from "./GBoard";
 import Result from "./Result";
+import ComputerGame from "./ComputerGame";
 
 const SAMPLE_INITIAL_STATE: GameState = {
   board: Array(9).fill(0),
@@ -422,6 +423,15 @@ function AppInner() {
           </button>
         </div>
 
+        <div style={{ marginBottom: 16 }}>
+          <button
+            className="btn btn-secondary"
+            onClick={() => navigate("/computer")}
+          >
+            Play with Computer
+          </button>
+        </div>
+
         <hr />
 
         <div style={{ marginTop: 16 }}>
@@ -525,6 +535,10 @@ function AppInner() {
       <Routes>
         <Route path="/" element={<LobbyPage />} />
         <Route path="/room" element={<RoomPage />} />
+        <Route
+          path="/computer"
+          element={<ComputerGame onExit={() => navigate("/")} />}
+        />
       </Routes>
     </div>
   );

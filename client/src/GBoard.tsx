@@ -1,3 +1,4 @@
+
 import React from "react";
 
 export type GameState = {
@@ -13,9 +14,17 @@ type Props = {
   canPlay: boolean;
   onMove: (index: number) => void;
   onLeave: () => void;
+  leaveLabel?: string;
 };
 
-export default function GBoard({ state, meSymbol, canPlay, onMove, onLeave }: Props) {
+export default function GBoard({
+  state,
+  meSymbol,
+  canPlay,
+  onMove,
+  onLeave,
+  leaveLabel = "Leave room",
+}: Props) {
   const renderCell = (i: number) => {
     const v = state.board[i];
     const label = v === 1 ? "X" : v === 2 ? "O" : "";
@@ -42,12 +51,22 @@ export default function GBoard({ state, meSymbol, canPlay, onMove, onLeave }: Pr
       <div className="board-card">
         <div className="board-top">
           <div className="player-mini">
-            {meSymbol === 1 ? "You (X)" : meSymbol === 2 ? "You (O)" : "You"}
+            {meSymbol === 1
+              ? "You (X)"
+              : meSymbol === 2
+              ? "You (O)"
+              : "You"}
           </div>
+
           <div className="turn-indicator">
-            <div style={{ fontSize: 12, color: "rgba(0,0,0,0.45)" }}>Turn</div>
-            <div className="turn-badge">{state.turn === 1 ? "X" : "O"}</div>
+            <div style={{ fontSize: 12, color: "rgba(0,0,0,0.45)" }}>
+              Turn
+            </div>
+            <div className="turn-badge">
+              {state.turn === 1 ? "X" : "O"}
+            </div>
           </div>
+
           <div className="player-mini">Opponent</div>
         </div>
 
@@ -56,7 +75,7 @@ export default function GBoard({ state, meSymbol, canPlay, onMove, onLeave }: Pr
         </div>
 
         <button className="leave-btn" onClick={onLeave}>
-          Leave room
+          {leaveLabel}
         </button>
       </div>
     </div>
